@@ -1,0 +1,120 @@
+/* 1. 先添加 TailwindCSS 核心样式（必须放在最顶部） */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 2. 保留原有 :root 配置，但调整为适配浅色主题（大模型界面风格） */
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light; /* 强制浅色主题，适配大模型界面 */
+  color: #2d3748; /* 替换原有白色文字，改为深色文字 */
+  background-color: #f7f8fa; /* 替换原有深色背景，改为浅灰背景 */
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: #4299e1; /* 替换为 Dify 主色调 */
+  text-decoration: inherit;
+}
+a:hover {
+  color: #3182ce; /* 主色调加深 */
+}
+
+/* 3. 重写 body 样式（取消居中，适配全屏聊天界面） */
+body {
+  margin: 0;
+  /* 删除原有居中配置：display: flex; place-items: center; */
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #f7f8fa; /* 确保背景色统一 */
+  color: #2d3748; /* 确保文字色统一 */
+}
+
+h1 {
+  font-size: 1.5em; /* 缩小默认标题大小，适配界面 */
+  line-height: 1.1;
+  font-weight: 600;
+}
+
+/* 4. 重写 button 样式（适配大模型界面按钮） */
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #4299e1; /* 主色调背景 */
+  color: white; /* 白色文字 */
+  cursor: pointer;
+  transition: background-color 0.25s;
+}
+button:hover {
+  background-color: #3182ce; /* hover 加深 */
+  border-color: transparent; /* 取消原有边框变色 */
+}
+button:disabled {
+  background-color: #94a3b8; /* 禁用状态颜色 */
+  cursor: not-allowed;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+.card {
+  padding: 2em;
+}
+
+/* 5. 重写 #app 样式（取消居中，适配全屏聊天） */
+#app {
+  max-width: 100%; /* 取消最大宽度限制 */
+  margin: 0 auto;
+  padding: 0; /* 取消默认内边距 */
+  text-align: left; /* 取消居中对齐 */
+  height: 100vh; /* 全屏高度 */
+  display: flex;
+  flex-direction: column;
+}
+
+/* 6. 新增：滚动条美化（适配聊天界面） */
+::-webkit-scrollbar {
+  @apply w-2;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-neutral-200 rounded-full;
+}
+
+/* 7. 新增：加载动画（大模型聊天加载效果） */
+@keyframes bounce {
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1); }
+}
+.loading-dot {
+  animation: bounce 1.4s infinite ease-in-out both;
+}
+.loading-dot:nth-child(1) { animation-delay: -0.32s; }
+.loading-dot:nth-child(2) { animation-delay: -0.16s; }
+
+/* 8. 保留浅色主题适配，但统一风格 */
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #2d3748;
+    background-color: #f7f8fa;
+  }
+  a:hover {
+    color: #3182ce;
+  }
+  button {
+    background-color: #4299e1;
+    color: white;
+  }
+}
